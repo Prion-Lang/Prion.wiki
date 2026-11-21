@@ -2,36 +2,58 @@
 
 ## 1. Get a compiler
 
-Download `anlec-v0.2.0-windows-x64.zip` from [Releases](https://github.com/yuxin-lin52/Anle/releases) and extract it. The archive holds a single file, `anlec.exe`, built with the C backend.
+Download a build from [Releases](https://github.com/yuxin-lin52/Prion/releases):
 
-Building from source is described in the [README](https://github.com/yuxin-lin52/Anle#building).
+| Archive | Platform |
+|---|---|
+| `prionc-0.3.0-windows-x64.zip` | Windows x64 |
+| `prionc-0.3.0-linux-x64.tar.gz` | Linux x86_64 |
 
-## 2. Have a C toolchain
-
-`anlec` writes C source and hands it to `clang` for the final link. Put `clang` on `PATH`, or set `ANLE_CC` to its full path. Clang itself needs a linker: `link.exe` from MSVC, or `lld-link`.
+Each archive holds the compiler, a short README and the third-party notices. Nothing else is bundled.
 
 ```
-anlec --version
+prionc -V
 ```
+
+Building from source is described in the [README](https://github.com/yuxin-lin52/Prion#building).
+
+## 2. Have a C linker toolchain
+
+`prionc` produces an object file and hands it to `clang` for the final link. Put `clang` on `PATH`, or set `PRION_CC` to its full path. LLVM itself is built into `prionc` and does not need to be installed separately.
+
+On Windows the Microsoft Visual C++ runtime (`VCRUNTIME140.dll`, `MSVCP140.dll`) is required; it normally comes with clang or Visual Studio.
 
 ## 3. Compile something
 
-Take the demo from this repository and point the compiler at it. The name given to `build` is the file path without the `.an` extension.
+Save this as `hello.an`. Files must be UTF-8 without BOM and use LF line endings:
 
 ```
-anlec build demos/en/physics-engine/physics-engine
+#: main b
+print("hello")
+#: main d
 ```
 
-The output lands in `build/debug/physics-engine.exe`.
+A block opens with `#: name b` and closes with `#: name d`. The name given to `build` is the file path without the `.an` extension.
+
+```
+prionc build hello
+```
+
+The output lands in `build/debug/hello.exe` (or `build/debug/hello` on Linux). Use `--mode release` for optimized output in `build/release/`.
 
 ## 4. Run it
 
 ```
-./build/debug/physics-engine.exe
+prionc run hello
 ```
 
-The program prints five lines; the last is `benchmark done, collisions: 7343`.
+This prints `hello`.
 
-## Backends
+## Other commands
 
-The prebuilt binary carries the C backend only. Asking for `--backend llvm` reports that this build does not include it. A binary with both backends comes from building the source with LLVM 18.1 installed.
+```
+prionc check hello      # type-check only
+prionc fmt hello.an     # format (--check verifies without writing)
+prionc clean hello      # remove build output
+prionc -h               # all options
+```

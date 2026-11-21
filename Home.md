@@ -1,6 +1,6 @@
-# Anle wiki
+# Prion wiki
 
-Anle is an ahead-of-time compiled language where memory is managed by the compiler.
+Prion is an ahead-of-time compiled language where memory is managed by the compiler.
 
 ## Two editions
 
@@ -17,4 +17,4 @@ Read whichever you are more comfortable with.
 
 The wiki is not translated mechanically. An edition is added when there are readers for it, so a request that names a real audience counts for more than a list of languages.
 
-[Request another edition](https://github.com/yuxin-lin52/Anle/issues/new?template=translation.yml)
+[Request another edition](https://github.com/yuxin-lin52/Prion/issues/new?template=translation.yml)
